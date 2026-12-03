@@ -8,7 +8,12 @@ type CompleteScreenProps = {
   onHome: () => void;
 };
 
-export function CompleteScreen({ orderNumber, mode, count, onHome }: CompleteScreenProps) {
+export function CompleteScreen({
+  orderNumber,
+  mode,
+  count,
+  onHome,
+}: CompleteScreenProps) {
   return (
     <main className="complete-page">
       <div className="complete-check">
@@ -28,11 +33,7 @@ export function CompleteScreen({ orderNumber, mode, count, onHome }: CompleteScr
           <br />
           픽업대에서 메뉴를 받아 주세요.
         </p>
-        <small>체험 주문으로 실제 결제 및 매장 접수는 이루어지지 않습니다.</small>
       </div>
-      <button className="primary" onClick={onHome}>
-        <Icon name="home" size={22} /> 처음 화면으로
-      </button>
     </main>
   );
 }

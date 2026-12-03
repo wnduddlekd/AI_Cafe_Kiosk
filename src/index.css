@@ -2776,7 +2776,6 @@
 .product-card {
   display: flex;
   flex-direction: column;
-  aspect-ratio: 3 / 4;
   min-height: 300px;
 }
 .product-card > .drink-image {
@@ -2897,7 +2896,7 @@
   font-size: 26px;
 }
 .product-card {
-  min-height: 340px;
+  min-height: 310px;
 }
 .footer {
   min-height: 64px;
@@ -2927,7 +2926,7 @@
 }
 @media (max-width: 580px) {
   .product-card {
-    min-height: 300px;
+    min-height: 270px;
   }
   .product-bottom strong {
     font-size: 26px;
@@ -3229,10 +3228,10 @@
     order: 1;
   }
   .checkout-order {
-    order: 2;
+    order: 3;
   }
   .checkout-payment {
-    order: 3;
+    order: 2;
   }
   .checkout-totals {
     margin-top: 20px;

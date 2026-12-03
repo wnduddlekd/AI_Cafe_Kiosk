@@ -2953,21 +2953,14 @@
 .temperature-label {
   display: inline-block;
   padding: 3px 8px;
-  border-radius: 5px;
-  border: 1px solid;
   font-size: 20px;
-  font-weight: 600;
   white-space: nowrap;
 }
 .temperature-label.cold {
-  background: #e0edf7;
   color: #245b84;
-  border-color: #9ab7cc;
 }
 .temperature-label.warm {
-  background: #f7e1d5;
   color: #9a4128;
-  border-color: #d7a28d;
 }
 .ice-text {
   color: #245b84;

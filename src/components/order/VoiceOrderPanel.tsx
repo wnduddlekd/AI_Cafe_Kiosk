@@ -20,32 +20,30 @@ export function VoiceOrderPanel({ voiceOrder }: { voiceOrder: VoiceOrder }) {
   const userMessages = messages.filter((message) => message.role === "user");
 
   return (
-    <section className={`order-conversation ${voice ? "voice-active" : ""}`} aria-label="주문 안내">
+    <section
+      className={`order-conversation ${voice ? "voice-active" : ""}`}
+      aria-label="주문 안내"
+    >
       <div className="page-title menu-page-title">
         <div className="conversation-title">
           <h1>AI 음성 주문</h1>
         </div>
-        {voice && (
-          <div className="order-title-actions">
-            <button
-              className="outline voice-exit-button"
-              aria-pressed={voice}
-              onClick={stop}
-            >
-              <Icon name="touch" size={21} />
-              <span>음성 주문 종료</span>
-            </button>
-          </div>
-        )}
       </div>
 
       {voice ? (
-        <div className={`inline-voice conversation-chat ${speaking ? "is-speaking" : ""}`}>
+        <div
+          className={`inline-voice conversation-chat ${speaking ? "is-speaking" : ""}`}
+        >
           <div className="conversation-columns">
-            <section className="conversation-column ai" aria-labelledby="ai-column-title">
+            <section
+              className="conversation-column ai"
+              aria-labelledby="ai-column-title"
+            >
               <h2 id="ai-column-title">AI</h2>
               <div className="ai-dialogue">
-                <span className={`conversation-icon ${listening ? "is-listening" : ""}`}>
+                <span
+                  className={`conversation-icon ${listening ? "is-listening" : ""}`}
+                >
                   <Icon name="mic" size={32} />
                 </span>
                 <div
@@ -64,7 +62,10 @@ export function VoiceOrderPanel({ voiceOrder }: { voiceOrder: VoiceOrder }) {
                 </div>
               </div>
             </section>
-            <section className="conversation-column user" aria-labelledby="user-column-title">
+            <section
+              className="conversation-column user"
+              aria-labelledby="user-column-title"
+            >
               <h2 id="user-column-title">나의 주문</h2>
               <div
                 className="conversation-text"
@@ -75,7 +76,9 @@ export function VoiceOrderPanel({ voiceOrder }: { voiceOrder: VoiceOrder }) {
                 aria-relevant="additions text"
               >
                 {userMessages.length === 0 && !interimTranscript && (
-                  <p className="conversation-placeholder">주문을 말씀해 주세요.</p>
+                  <p className="conversation-placeholder">
+                    주문을 말씀해 주세요.
+                  </p>
                 )}
                 {userMessages.map((message, index) => (
                   <p className="conversation-entry" key={index}>
@@ -101,6 +104,18 @@ export function VoiceOrderPanel({ voiceOrder }: { voiceOrder: VoiceOrder }) {
                   ? "음성을 연결하고 있어요"
                   : "마이크 연결을 확인해 주세요"}
           </div>
+          {voice && (
+            <div className="order-title-actions">
+              <button
+                className="outline voice-exit-button"
+                aria-pressed={voice}
+                onClick={stop}
+              >
+                <Icon name="touch" size={21} />
+                <span>음성 주문 종료</span>
+              </button>
+            </div>
+          )}
         </div>
       ) : (
         <div className="ai-welcome">

@@ -2132,7 +2132,7 @@
   position: absolute;
   left: 5%;
   right: 5%;
-  bottom: 27px;
+  bottom: 12px;
   display: flex;
   justify-content: flex-end;
   align-items: center;
@@ -2583,10 +2583,6 @@
 .welcome-choices .dine-in {
   border: 2px solid var(--green-dark);
 }
-
-.order-conversation.voice-active {
-  padding: 12px 0;
-}
 .conversation-title {
   display: flex;
   align-items: flex-start;
@@ -2715,12 +2711,7 @@
 }
 
 .conversation-columns {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 32px;
-}
-.conversation-column {
-  min-width: 0;
 }
 .conversation-column.user {
   border-bottom: 3px solid transparent;
@@ -2820,9 +2811,6 @@
   .product-bottom {
     flex-wrap: wrap;
     gap: 5px;
-  }
-  .conversation-column > h2 {
-    padding: 12px 0;
   }
   .conversation-text {
     padding: 12px 0;
@@ -3063,10 +3051,9 @@
 }
 .menu-layout .ai-dialogue > .conversation-text {
   width: 100%;
+  height: 200px;
+  margin-bottom: 16px;
   flex: none;
-}
-.menu-layout .conversation-text {
-  max-height: 360px;
 }
 .menu-layout .conversation-entry,
 .menu-layout .conversation-column.ai .conversation-entry,
@@ -3208,17 +3195,11 @@
     grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
   }
   .menu-browser,
-  .menu-layout .order-conversation {
-    padding: 20px 14px;
-  }
   .menu-layout .product-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .menu-layout .conversation-columns {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .menu-layout .conversation-text {
-    max-height: 190px;
   }
   .checkout-columns {
     gap: 12px;
@@ -3236,12 +3217,6 @@
   .menu-browser {
     order: 1;
     overflow: visible;
-  }
-  .menu-layout .order-conversation {
-    order: 2;
-    overflow: visible;
-    border-left: 0;
-    border-top: 1px solid var(--border);
   }
   .menu-layout .conversation-columns {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -3279,12 +3254,6 @@
 .menu-layout .categories button {
   flex: 1 0 calc(33.333% - 8px);
   padding: 10px 8px;
-}
-.menu-layout .order-conversation {
-  padding-top: 28px;
-}
-.menu-layout .order-conversation > .menu-page-title {
-  gap: 16px;
 }
 .menu-layout .ai-welcome {
   display: flex;

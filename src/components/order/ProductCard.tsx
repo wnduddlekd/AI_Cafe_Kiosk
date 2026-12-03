@@ -2,10 +2,7 @@ import type { Product } from "@/types";
 import { DrinkImage } from "@/components/common/DrinkImage";
 import { money } from "@/utils/format";
 
-type ProductCardProps = {
-  product: Product;
-  onSelect: (product: Product) => void;
-};
+type ProductCardProps = { product: Product; onSelect: (product: Product) => void };
 
 export function ProductCard({ product, onSelect }: ProductCardProps) {
   return (

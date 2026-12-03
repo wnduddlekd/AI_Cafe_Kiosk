@@ -2512,7 +2512,7 @@
 }
 .footer {
   justify-content: flex-end;
-  background: #4f4236;
+  background: var(--green);
 }
 .modal-product-visual {
   background: #e3e5d7;

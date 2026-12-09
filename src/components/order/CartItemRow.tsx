@@ -8,17 +8,24 @@ import { itemPrice } from "@/utils/pricing";
 
 type CartItemRowProps = {
   item: CartItem;
+  highlighted: boolean;
   onEdit: (item: CartItem) => void;
   onRemove: (key: string) => void;
   onQuantity: (key: string, amount: number) => void;
 };
 
-export function CartItemRow({ item, onEdit, onRemove, onQuantity }: CartItemRowProps) {
+export function CartItemRow({
+  item,
+  highlighted,
+  onEdit,
+  onRemove,
+  onQuantity,
+}: CartItemRowProps) {
   return (
-    <div className="cart-item">
+    <div className={`cart-item ${highlighted ? "is-added" : ""}`}>
       <div className="cart-item-top">
         <DrinkImage image={item.product.image} small />
-        <div>
+        <div className="cart-item-info">
           <h3>{item.product.name}</h3>
           <p>
             <TemperatureLabel value={item.temperature} /> · {sizeLabel(item.size)}

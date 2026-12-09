@@ -16,11 +16,19 @@ export function CompleteScreen({
 }: CompleteScreenProps) {
   return (
     <main className="complete-page">
-      <div className="complete-check">
-        <Icon name="check" size={44} />
+      <div className="coffee-brew-scene" role="img" aria-label="드리퍼에서 커피를 내리는 모습">
+        <div className="brew-filter-rim" />
+        <div className="brew-filter" />
+        <span className="brew-grounds" />
+        <div className="brew-stream" />
+        <span className="brew-drop" />
+        <div className="brew-cup">
+          <div className="brew-coffee" />
+        </div>
+        <div className="brew-cup-handle" />
       </div>
-      <h1>주문이 완료되었어요</h1>
-      <p>정성을 담아 맛있게 준비해 드릴게요.</p>
+      <h1>커피가 내려지고 있어요</h1>
+      <p>주문이 접수되었어요. 정성을 담아 준비하고 있어요.</p>
       <div className="order-ticket">
         <span>주문 번호</span>
         <strong>{orderNumber}</strong>

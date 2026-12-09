@@ -19,23 +19,30 @@ export function useCart() {
     setCart((current) => {
       const remaining = current.filter((item) => item.key !== oldKey);
       const existing = remaining.find((item) => item.key === key);
-      return existing
-        ? remaining.map((item) =>
-            item.key === key ? { ...item, quantity: item.quantity + qty } : item,
-          )
-        : [
-            ...remaining,
-            { key, product, temperature: temp, size: drinkSize, shot: extraShot, quantity: qty },
-          ];
+      if (!existing) {
+        return [
+          ...remaining,
+          { key, product, temperature: temp, size: drinkSize, shot: extraShot, quantity: qty },
+        ];
+      }
+      return [
+        ...remaining.filter((item) => item.key !== key),
+        { ...existing, quantity: existing.quantity + qty },
+      ];
     });
   }
 
   function updateQuantity(key: string, amount: number) {
-    setCart((current) =>
-      current
-        .map((item) => (item.key === key ? { ...item, quantity: item.quantity + amount } : item))
-        .filter((item) => item.quantity > 0),
-    );
+    setCart((current) => {
+      const item = current.find((entry) => entry.key === key);
+      if (!item) return current;
+      const quantity = item.quantity + amount;
+      if (quantity <= 0) return current.filter((entry) => entry.key !== key);
+      const updatedItem = { ...item, quantity };
+      return amount > 0
+        ? [...current.filter((entry) => entry.key !== key), updatedItem]
+        : current.map((entry) => (entry.key === key ? updatedItem : entry));
+    });
   }
 
   function removeItem(key: string) {

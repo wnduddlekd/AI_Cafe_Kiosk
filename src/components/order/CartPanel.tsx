@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import type { CartItem, ServiceMode } from "@/types";
 import { Icon } from "@/components/common/Icon";
 import { money } from "@/utils/format";
@@ -26,6 +27,27 @@ export function CartPanel({
   onQuantity,
   onCheckout,
 }: CartPanelProps) {
+  const cartItemsRef = useRef<HTMLDivElement>(null);
+  const previousCart = useRef(cart);
+  const [highlightedKey, setHighlightedKey] = useState<string | null>(null);
+
+  useEffect(() => {
+    const addedItem = cart.find((item) => {
+      const previousItem = previousCart.current.find((previous) => previous.key === item.key);
+      return !previousItem || item.quantity > previousItem.quantity;
+    });
+    previousCart.current = cart;
+    setHighlightedKey(addedItem?.key ?? null);
+    cartItemsRef.current?.scrollTo({
+      top: cartItemsRef.current.scrollHeight,
+      behavior: "smooth",
+    });
+
+    if (!addedItem) return;
+    const timeout = setTimeout(() => setHighlightedKey(null), 1000);
+    return () => clearTimeout(timeout);
+  }, [cart]);
+
   return (
     <aside className="cart-panel">
       <div className="cart-title">
@@ -44,7 +66,7 @@ export function CartPanel({
           {mode || "메뉴를 선택해 주세요"}
         </span>
       </div>
-      <div className="cart-items" aria-live="polite">
+      <div className="cart-items" ref={cartItemsRef} aria-live="polite">
         {cart.length === 0 ? (
           <div className="empty-cart">
             <div className="empty-bag">
@@ -58,6 +80,7 @@ export function CartPanel({
             <CartItemRow
               key={item.key}
               item={item}
+              highlighted={item.key === highlightedKey}
               onEdit={onEdit}
               onRemove={onRemove}
               onQuantity={onQuantity}

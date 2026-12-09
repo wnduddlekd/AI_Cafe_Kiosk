@@ -6,6 +6,8 @@ const COUPON_CODE = "ONYU1000";
 type DiscountSectionProps = {
   discount: DiscountType;
   coupon: string;
+  onBack: () => void;
+  onNext: () => void;
   onDiscountChange: (discount: DiscountType) => void;
   onCouponChange: (coupon: string) => void;
   onToast: (message: string) => void;
@@ -14,6 +16,8 @@ type DiscountSectionProps = {
 export function DiscountSection({
   discount,
   coupon,
+  onBack,
+  onNext,
   onDiscountChange,
   onCouponChange,
   onToast,
@@ -59,6 +63,14 @@ export function DiscountSection({
         </p>
       )}
       <p className="fine-print">할인과 쿠폰은 중복 적용되지 않습니다.</p>
+      <div className="checkout-section-actions">
+        <button className="outline" onClick={onBack}>
+          <Icon name="back" size={18} /> 메뉴 더 담기
+        </button>
+        <button className="primary" onClick={onNext}>
+          주문내역 확인 <Icon name="arrow" size={20} />
+        </button>
+      </div>
     </section>
   );
 }

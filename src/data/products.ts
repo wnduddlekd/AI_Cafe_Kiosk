@@ -200,7 +200,7 @@ export const products: Product[] = [
     image: 19,
     category: "티 · 음료",
     coldOnly: true,
-    aliases: ["레몬"],
+    aliases: ["레몬", "레모네이드"],
     description: "상큼한 레몬을 담은 탄산 음료",
   },
   {

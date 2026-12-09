@@ -1,5 +1,6 @@
 import type { CartItem, ServiceMode } from "@/types";
 import { DrinkImage } from "@/components/common/DrinkImage";
+import { Icon } from "@/components/common/Icon";
 import { TemperatureLabel } from "@/components/common/TemperatureLabel";
 import { money, sizeLabel } from "@/utils/format";
 import { itemPrice } from "@/utils/pricing";
@@ -8,9 +9,11 @@ type OrderReviewProps = {
   mode: ServiceMode | null;
   cart: CartItem[];
   onEditItem: (item: CartItem) => void;
+  onPrevious: () => void;
+  onNext: () => void;
 };
 
-export function OrderReview({ mode, cart, onEditItem }: OrderReviewProps) {
+export function OrderReview({ mode, cart, onEditItem, onPrevious, onNext }: OrderReviewProps) {
   return (
     <section className="checkout-section checkout-order">
       <h2>
@@ -34,6 +37,14 @@ export function OrderReview({ mode, cart, onEditItem }: OrderReviewProps) {
           </div>
         </div>
       ))}
+      <div className="checkout-section-actions">
+        <button className="outline" onClick={onPrevious}>
+          <Icon name="back" size={18} /> 이전
+        </button>
+        <button className="primary" onClick={onNext}>
+          결제 방법 <Icon name="arrow" size={20} />
+        </button>
+      </div>
     </section>
   );
 }

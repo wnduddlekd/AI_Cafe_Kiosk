@@ -8,6 +8,7 @@ type PaymentSectionProps = {
   total: number;
   discountAmount: number;
   canPay: boolean;
+  onPrevious: () => void;
   onPaymentChange: (payment: string) => void;
   onPay: () => void;
 };
@@ -17,6 +18,7 @@ export function PaymentSection({
   total,
   discountAmount,
   canPay,
+  onPrevious,
   onPaymentChange,
   onPay,
 }: PaymentSectionProps) {
@@ -54,6 +56,11 @@ export function PaymentSection({
         <button className="pay-button" disabled={!canPay} onClick={onPay}>
           결제하기
           <Icon name="arrow" size={23} />
+        </button>
+      </div>
+      <div className="checkout-section-actions">
+        <button className="outline" onClick={onPrevious}>
+          <Icon name="back" size={18} /> 이전
         </button>
       </div>
       <p className="fine-print">이 화면은 체험용이며 실제 금액이 청구되지 않습니다.</p>

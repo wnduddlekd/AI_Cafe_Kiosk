@@ -10,7 +10,6 @@ export function VoiceOrderPanel({ voiceOrder }: { voiceOrder: VoiceOrder }) {
     messages,
     interimTranscript,
     sessionEnabled,
-    aiTranscript,
     userTranscript,
     start,
     stop,
@@ -18,6 +17,7 @@ export function VoiceOrderPanel({ voiceOrder }: { voiceOrder: VoiceOrder }) {
 
   const aiMessages = messages.filter((message) => message.role === "ai");
   const userMessages = messages.filter((message) => message.role === "user");
+  const latestAiMessage = aiMessages[aiMessages.length - 1];
 
   return (
     <section
@@ -37,28 +37,23 @@ export function VoiceOrderPanel({ voiceOrder }: { voiceOrder: VoiceOrder }) {
           <div className="conversation-columns">
             <section
               className="conversation-column ai"
+              key={aiMessages.length}
               aria-labelledby="ai-column-title"
             >
-              <h2 id="ai-column-title">AI</h2>
+              <h2 id="ai-column-title">AI 대화</h2>
               <div className="ai-dialogue">
-                <span
-                  className={`conversation-icon ${listening ? "is-listening" : ""}`}
-                >
-                  <Icon name="mic" size={32} />
-                </span>
                 <div
                   className="conversation-text"
-                  ref={aiTranscript}
                   role="log"
                   aria-label="AI 응답"
                   aria-live="polite"
                   aria-relevant="additions text"
                 >
-                  {aiMessages.map((message, index) => (
-                    <p className="conversation-entry" key={index}>
-                      {message.text}
+                  {latestAiMessage && (
+                    <p className="conversation-entry">
+                      {latestAiMessage.text}
                     </p>
-                  ))}
+                  )}
                 </div>
               </div>
             </section>

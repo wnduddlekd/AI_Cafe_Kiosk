@@ -1415,6 +1415,7 @@
   overflow-y: auto;
   display: flex;
   align-items: center;
+  justify-content: safe center;
   flex-direction: column;
   padding: 50px 20px;
   text-align: center;
@@ -3588,6 +3589,18 @@
   padding-top: 34px;
   text-align: center;
 }
+.menu-layout .order-conversation:not(.voice-active) {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+.menu-layout .order-conversation:not(.voice-active) .ai-welcome {
+  flex: 1;
+  justify-content: center;
+  padding-top: 0;
+  padding-bottom: 60px;
+}
 .ai-welcome .ai-welcome-mic {
   width: 116px;
   height: 116px;
@@ -3805,4 +3818,33 @@
 .menu-layout .categories button:hover:not(.selected) {
   border-color: #82957b;
   background: #f0f3e9;
+}
+
+@media (max-height: 850px) {
+  .menu-layout .order-conversation:not(.voice-active) .menu-page-title {
+    margin-bottom: 12px;
+  }
+  .menu-layout .order-conversation:not(.voice-active) .ai-welcome {
+    padding-bottom: clamp(0px, 4vh, 34px);
+  }
+  .menu-layout .order-conversation:not(.voice-active) .ai-welcome-mic {
+    width: clamp(56px, 11vh, 94px);
+    height: clamp(56px, 11vh, 94px);
+    margin: 4px 0 14px;
+  }
+  .menu-layout .order-conversation:not(.voice-active) .ai-welcome h2 {
+    margin-bottom: 12px;
+  }
+  .menu-layout .order-conversation:not(.voice-active) .ai-welcome p {
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+  .menu-layout .order-conversation:not(.voice-active) .voice-start-button {
+    min-height: 64px;
+    padding: 10px;
+  }
+  .menu-layout .order-conversation:not(.voice-active) .voice-capabilities {
+    gap: 8px 12px;
+    padding-top: 12px;
+  }
 }

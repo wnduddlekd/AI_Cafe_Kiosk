@@ -11,10 +11,7 @@ export function ProductCard({ product, onSelect }: ProductCardProps) {
       <div className="product-info">
         <h3>{product.name}</h3>
         <div className="product-bottom">
-          <strong>
-            {money(product.price)}
-            <span>원</span>
-          </strong>
+          <strong>{money(product.price)}</strong>
         </div>
       </div>
     </button>

@@ -40,9 +40,6 @@ export function MenuBrowser({
         </button>
       </div>
       <CategoryNav category={category} onChange={onCategoryChange} />
-      <div className="menu-heading">
-        <h2>{category}</h2>
-      </div>
       <div className="product-grid">
         {visible.map((product) => (
           <ProductCard key={product.id} product={product} onSelect={onSelectProduct} />
